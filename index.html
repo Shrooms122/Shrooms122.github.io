@@ -1,222 +1,164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Dobrovat Luca - CV</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca Dobrovat - CV</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
 <style>
-    :root {
-        --bg: #0d0f12;
-        --card: #161a1f;
-        --accent: #00ff88;
-        --text: #e6e6e6;
-        --muted: #a0a0a0;
-    }
+    :root { --blue: #0e4c8f; --side: #f1f6fb; --text: #333; --muted: #555; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font: 14px/1.5 "Open Sans", Arial, Helvetica, sans-serif; color: var(--text); background: #e8ecf1; }
+    a { color: var(--blue); }
 
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, Helvetica, sans-serif;
-    }
+    .cv { max-width: 920px; margin: 30px auto; background: #fff; display: grid; grid-template-columns: 270px 1fr; box-shadow: 0 2px 14px rgba(0,0,0,.12); }
 
-    body {
-        background: var(--bg);
-        color: var(--text);
-        line-height: 1.6;
-    }
+    /* LEFT: personal info */
+    aside { background: var(--side); padding: 30px 22px; }
+    .photo { display: block; width: 150px; height: 150px; margin: 0 auto 16px; border-radius: 50%; border: 3px solid var(--blue); object-fit: cover; }
+    aside h1 { text-align: center; font-size: 22px; font-weight: 600; color: #444; margin-bottom: 22px; }
+    aside p { margin: 7px 0; overflow-wrap: anywhere; }
+    aside h2 { font-size: 18px; font-weight: 600; color: #444; border-bottom: 1px solid #c9d6e3; padding-bottom: 4px; margin: 30px 0 12px; }
 
-    .container {
-        display: grid;
-        grid-template-columns: 320px 1fr;
-        min-height: 100vh;
-    }
+    /* RIGHT: Europass sections with timeline */
+    main { padding: 30px 34px; }
+    main h2 { font-size: 18px; font-weight: 400; text-transform: uppercase; border-bottom: 1px solid var(--blue); padding-bottom: 2px; margin: 24px 0 10px; }
+    main h2:first-child { margin-top: 0; }
+    .entry { border-left: 2px solid var(--blue); padding: 0 0 14px 18px; }
+    .entry h3 { position: relative; font-size: 15px; font-weight: 700; margin-top: 2px; }
+    .entry h3::before { content: ""; position: absolute; left: -25px; top: .45em; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+    .entry h3 span { font-weight: 400; }
+    .date { font-weight: 700; color: #444; }
+    .date span { font-weight: 400; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .meta b { color: var(--text); }
+    .entry p { color: var(--muted); margin-top: 4px; }
 
-    /* LEFT PANEL */
-    .sidebar {
-        background: var(--card);
-        padding: 30px;
-        border-right: 1px solid #222;
-    }
+    .skills { list-style: none; display: flex; flex-wrap: wrap; row-gap: 4px; }
+    .skills li { padding: 0 8px; border-left: 1px solid #aaa; }
+    .skills li:first-child { padding-left: 0; border-left: 0; }
 
-    .name {
-        font-size: 26px;
-        font-weight: bold;
-        color: white;
-    }
+    .langs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 20px; margin: 8px 0 8px 10px; }
+    .note { font-size: 12px; font-style: italic; color: var(--muted); border-bottom: 1px solid var(--blue); padding-bottom: 6px; }
 
-    .title {
-        color: var(--accent);
-        margin-top: 5px;
-        font-size: 14px;
+    @media (max-width: 760px) {
+        .cv { grid-template-columns: 1fr; margin: 0; }
+        main { padding: 24px 20px; }
     }
-
-    .section {
-        margin-top: 30px;
-    }
-
-    .section h2 {
-        color: var(--accent);
-        font-size: 14px;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-        letter-spacing: 1px;
-    }
-
-    .sidebar p, .sidebar li {
-        color: var(--muted);
-        font-size: 14px;
-    }
-
-    ul {
-        list-style: none;
-    }
-
-    li::before {
-        content: "▹ ";
-        color: var(--accent);
-    }
-
-    /* RIGHT PANEL */
-    .main {
-        padding: 40px;
-    }
-
-    .card {
-        background: var(--card);
-        padding: 20px;
-        margin-bottom: 20px;
-        border-radius: 10px;
-        border: 1px solid #222;
-    }
-
-    .card h2 {
-        color: var(--accent);
-        margin-bottom: 10px;
-        font-size: 16px;
-    }
-
-    .item {
-        margin-bottom: 15px;
-    }
-
-    .item h3 {
-        font-size: 15px;
-        color: white;
-    }
-
-    .item span {
-        font-size: 13px;
-        color: var(--muted);
-    }
-
-    .highlight {
-        color: var(--accent);
-    }
-
-    a {
-        color: var(--accent);
-        text-decoration: none;
-    }
-
-    a:hover {
-        text-decoration: underline;
-    }
-
-    /* MOBILE */
-    @media(max-width: 768px) {
-        .container {
-            grid-template-columns: 1fr;
-        }
-    }
+    @media print { body { background: none; } .cv { margin: 0; box-shadow: none; } }
 </style>
 </head>
 
 <body>
+<div class="cv">
 
-<div class="container">
+    <aside>
+        <img class="photo" src="photo.jpg" alt="Photo of Luca Dobrovat">
+        <h1>Luca Dobrovat</h1>
 
-    <!-- LEFT -->
-    <aside class="sidebar">
-        <div class="name">Dobrovat Luca</div>
-        <div class="title">Student Automatică și Calculatoare - CTI</div>
+        <p><b>Work permit:</b> Romanian</p>
+        <p><b>Date of birth:</b> 24/10/2005</p>
+        <p><b>Place of birth:</b> Bucharest, Romania</p>
+        <p><b>Nationality:</b> Romanian</p>
+        <p><b>Gender:</b> Male</p>
 
-        <div class="section">
-            <h2>About Me</h2>
-            <p>
-                Student la Facultatea de Automatică și Calculatoare, pasionat de programare și dezvoltare software.
-                Dețin cunoștințe în C, C++, Java și GDScript. Sunt o persoană analitică, dornică să învăț tehnologii noi
-                și să mă dezvolt prin experiență practică.
-            </p>
-        </div>
-
-        <div class="section">
-            <h2>Contact</h2>
-            <p> 0742 277 779</p>
-            <p> cisco.bashz@gmail.com</p>
-            <p> București, România</p>
-        </div>
-
-        <div class="section">
-            <h2>Skills</h2>
-            <ul>
-                <li>C</li>
-                <li>C++</li>
-                <li>Java</li>
-                <li>GDScript</li>
-            </ul>
-        </div>
-
-        <div class="section">
-            <h2>Languages</h2>
-            <ul>
-                <li>English</li>
-                <li>Romanian</li>
-            </ul>
-        </div>
+        <h2>Contact</h2>
+        <p><b>Address:</b> Bucharest, Romania</p>
+        <p><b>Email:</b> <a href="mailto:cisco.bashz@gmail.com">cisco.bashz@gmail.com</a></p>
+        <p><b>Phone:</b> <a href="tel:+40742277779">(+40) 742277779</a></p>
+        <p><b>WhatsApp:</b> <a href="https://wa.me/40742277779">+40742277779</a></p>
+        <p><b>Website:</b> <a href="https://shrooms122.github.io">shrooms122.github.io</a></p>
+        <p><b>LinkedIn:</b> Luca Dobrovat</p>
     </aside>
 
-    <!-- RIGHT -->
-    <main class="main">
+    <main>
+        <h2>About me</h2>
+        <p>I am a 3rd year student at the Faculty of Automatic Control and Computer Science from University Politehnica
+            Bucharest, specializing in Computers and Information Technology (CTI) with a heavy interest in game development,
+            operating systems, computer networking and physics. I am a highly analytical, introspective and determined person
+            looking to sharpen my skills, cooperate with my coworkers and create a positive work environment.</p>
 
-        <div class="card">
-            <h2>Education</h2>
-
-            <div class="item">
-                <h3>2020 - 2024</h3>
-                <span>Colegiul Național “Școala Centrală”, București</span>
-            </div>
-
-            <div class="item">
-                <h3>2024 - Present</h3>
-                <span>Universitatea Națională de Știință și Tehnologie POLITEHNICA București</span><br/>
-                <span>Facultatea de Automatică și Calculatoare - CTI</span>
-            </div>
+        <h2>Education and training</h2>
+        <div class="entry">
+            <div class="date">01/10/2024 – CURRENT <span>Bucharest, Romania</span></div>
+            <h3>Bachelor's Degree in Computers and Information Technology (CTI)
+                <span>National University of Science and Technology POLITEHNICA Bucharest</span></h3>
+            <div class="meta"><b>Address</b> Splaiul Independenței 313, București, 060042, Bucharest, Romania |
+                <b>Website</b> <a href="https://acs.pub.ro">acs.pub.ro</a> |
+                <b>Field of study</b> Computer and Information Technology, including programming, computer systems,
+                databases, networking, and software development. | <b>Level in EQF</b> EQF level 6</div>
+        </div>
+        <div class="entry">
+            <div class="date">01/09/2020 – 10/07/2024 <span>Bucharest, Romania</span></div>
+            <h3>Baccalaureate Diploma (Diploma de Bacalaureat) <span>Școala Centrală National College Bucharest</span></h3>
+            <div class="meta"><b>Website</b> <a href="https://cnscb.ro">cnscb.ro</a> |
+                <b>Field of study</b> Mathematics and Computer Science | <b>Level in EQF</b> EQF level 4</div>
         </div>
 
-        <div class="card">
-            <h2>Projects</h2>
+        <h2>Skills</h2>
+        <ul class="skills">
+            <li>C++</li><li>C</li><li>Java</li><li>Python</li><li>Scala</li><li>Assembly</li>
+            <li>Operating systems</li><li>Linux</li><li>Linux shell scripting</li><li>Network engineering</li>
+            <li>Git</li><li>Game development</li><li>Game design</li><li>Computer graphics</li>
+            <li>Game and software testing</li><li>ECDL (European Computer Driving Licence)</li>
+            <li>Team management</li><li>Teamwork</li>
+        </ul>
 
-            <div class="item">
-                <h3>Robot - Coș de gunoi automat</h3>
-                <span>
-                    Proiect realizat în echipă: coș de gunoi automat cu deschidere/închidere și indicator de
-                    proximitate pentru utilizare hands-free.
-                </span>
-            </div>
+        <h2>Language skills</h2>
+        <p><b>Mother tongue(s):</b> Romanian</p>
+        <p><b>Other language(s):</b></p>
+        <p><b>English</b></p>
+        <div class="langs">
+            <div><b>Listening</b> C1</div><div><b>Spoken production</b> C1</div>
+            <div><b>Reading</b> C1</div><div><b>Spoken interaction</b> C1</div>
+            <div><b>Writing</b> C1</div>
+        </div>
+        <p class="note">Levels: A1 and A2: Basic user; B1 and B2: Independent user; C1 and C2: Proficient user</p>
 
-            <div class="item">
-                <h3>Joc Video</h3>
-                <span>
-                    Joc simplu de zaruri între 2 jucători, realizat pentru singleplayer și multiplayer local.
-                </span>
-            </div>
+        <h2>Certifications</h2>
+        <div class="entry">
+            <div class="date">ANEODEi - Cursuri de Specializare si Perfectionare, 24/08/2023</div>
+            <h3>European Computer Driving Licence</h3>
+            <p>Obtained the European Computer Driving Licence (ECDL), demonstrating proficiency in essential computer skills,
+                including using computers and managing files, word processing, spreadsheets, presentations, internet browsing,
+                and digital communication. Developed practical IT skills applicable to academic and professional environments.</p>
+            <div class="meta"><b>Mode of learning:</b> Work based |
+                <b>Link</b> <a href="https://www.aneodei.ro">aneodei.ro</a></div>
         </div>
 
+        <h2>Projects</h2>
+        <div class="entry">
+            <div class="date">03/04/2026 – 27/05/2026</div>
+            <h3>Robotics Project – Automated Trashcan</h3>
+            <p>Collaborated with a fellow university student to design, construct, and automate a smart waste bin as an
+                extracurricular engineering project. Developed an automated lid-opening and closing mechanism using optical
+                sensors to detect nearby objects, enabling hands-free operation. Additionally, implemented a waste-level
+                monitoring system that indicates the amount of trash inside the bin. The project involved practical application
+                of electronics, sensor integration, automation, and hardware development, while strengthening teamwork,
+                technical problem-solving, and project management skills.</p>
+            <div class="meta"><b>Link</b> <a href="https://docs.google.com/document/d/1IP26_TpcbpIVc4tFRhgjoTLWOfkPcBQ1/edit?usp=sharing&amp;ouid=107566201040052264249&amp;rtpof=true&amp;sd=true">Project document</a></div>
+        </div>
+        <div class="entry">
+            <div class="date">20/10/2026 – 15/11/2026</div>
+            <h3>Videogame – Hearthstone</h3>
+            <p>Designed and developed a digital collectible card game inspired by <em>Hearthstone</em>, using C++ as the primary
+                programming language. Implemented core gameplay mechanics, including turn-based combat, card interactions,
+                player actions, and game logic. Focused on applying object-oriented programming principles, structuring the
+                codebase, and developing interactive game systems. This project strengthened my problem-solving, software
+                development, and programming skills.</p>
+            <div class="meta"><b>Link</b> <a href="https://drive.google.com/file/d/18xYOQNXrG0GW72FKnRV6INFoKE6cA2rU/view?usp=sharing">Project files</a></div>
+        </div>
+
+        <h2>Hobbies and interests</h2>
+        <div class="entry">
+            <h3>Rock Climbing / Bouldering</h3>
+            <p>Rock climbing has helped me develop strong problem-solving skills by teaching me to approach challenges from
+                different angles, analyse situations and find effective solutions. It has also strengthened my patience,
+                perseverance and ability to stay focused under pressure, while encouraging me to step outside my comfort zone
+                and adapt to unexpected situations.</p>
+        </div>
     </main>
 
 </div>
-
 </body>
 </html>
